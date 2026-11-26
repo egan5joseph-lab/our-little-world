@@ -1,0 +1,453 @@
+
+/* Our Little World - Coastal Theme */
+
+:root {
+  --sky: #D9F1FA;
+  --ocean: #A8D8E8;
+  --sand: #FFF4DF;
+  --deep-blue: #477D94;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  background: linear-gradient(
+    180deg,
+    var(--sky),
+    var(--sand)
+  );
+  color: var(--deep-blue);
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 35px 18px 22px;
+}
+
+header h1 {
+  font-size: clamp(28px, 7vw, 42px);
+  margin: 0 0 12px;
+  letter-spacing: 1px;
+}
+
+header p {
+  font-size: 15px;
+  font-style: italic;
+  margin: 0;
+}
+
+main {
+  width: min(94%, 1000px);
+  margin: 12px auto 30px;
+}
+
+#map {
+  height: 65vh;
+  min-height: 380px;
+  width: 100%;
+  border: 5px solid white;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(71,125,148,0.18);
+  z-index: 1;
+}
+
+/* Heart-shaped map markers */
+
+.heart-pin {
+  font-size: 32px;
+  text-align: center;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 3px #7775);
+}
+
+/* Memory popups */
+
+.leaflet-popup-content-wrapper {
+  border-radius: 18px;
+  background: #fffdf7;
+}
+
+.memory-card {
+  text-align: center;
+  width: 220px;
+}
+
+.memory-card img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.memory-card h3 {
+  color: var(--deep-blue);
+  margin: 10px 0 5px;
+}
+
+.memory-card p {
+  line-height: 1.5;
+}
+
+.memory-date {
+  color: #7899a8;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 18px;
+  font-size: 13px;
+  color: var(--deep-blue);
+}
+
+@media (max-width: 600px) {
+  header {
+    padding-top: 25px;
+  }
+
+  #map {
+    height: 68vh;
+    min-height: 350px;
+  }
+}
+
+/* Photo album controls */
+
+.photo-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.photo-controls button {
+  background: #D9F1FA;
+  color: #477D94;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.photo-controls button:hover {
+  background: #A8D8E8;
+}
+
+.photo-controls span {
+  color: #477D94;
+  font-size: 13px;
+}
+
+.memory-story {
+  padding: 12px;
+  background: #FFF4DF;
+  border-radius: 12px;
+  color: #477D94;
+  font-size: 13px;
+  line-height: 1.6;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.leaflet-popup-content {
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.memory-card img {
+  height: 190px;
+  object-fit: contain;
+  background: #EAF6FB;
+}
+
+/* FULL SCREEN MEMORY ALBUM */
+
+.memory-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: linear-gradient(180deg, #D9F1FA, #FFF4DF);
+  z-index: 9999;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.memory-overlay.open {
+  display: block;
+}
+
+.album-content {
+  width: min(100%, 650px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 45px 22px 35px;
+  text-align: center;
+  position: relative;
+}
+
+.close-album {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  border: none;
+  background: white;
+  color: #477D94;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.album-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #477D94;
+}
+
+.album-content h2 {
+  color: #477D94;
+  font-size: clamp(26px, 6vw, 38px);
+  margin: 12px 0;
+}
+
+#album-date {
+  color: #7899A8;
+  margin-bottom: 25px;
+}
+
+.album-gallery {
+  background: white;
+  padding: 12px 12px 35px;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(71,125,148,0.15);
+}
+
+.album-gallery img {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  border-radius: 4px;
+}
+
+.album-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 25px;
+}
+
+.album-controls button {
+  border: none;
+  background: white;
+  color: #477D94;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.album-story {
+  background: #FFF9EC;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: left;
+  box-shadow: 0 5px 20px rgba(71,125,148,0.08);
+}
+
+.album-story h3 {
+  color: #477D94;
+  margin-top: 0;
+}
+
+.album-story p {
+  color: #477D94;
+  line-height: 1.8;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.album-footer {
+  color: #7899A8;
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .album-content {
+    padding: 55px 16px 25px;
+  }
+
+  .album-gallery img {
+    max-height: 48vh;
+  }
+}
+
+/* ==================================
+   OUR LITTLE WORLD - BEACH ALBUM
+   ================================== */
+
+/* Full-screen coastal background */
+.memory-overlay {
+  background:
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(255,255,255,0.65),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      #C9EAF5 0%,
+      #DDF4FA 40%,
+      #E8F3EF 70%,
+      #F6E8CF 100%
+    );
+}
+
+/* Wider, cleaner album layout */
+.album-content {
+  width: min(100%, 850px);
+  padding: 45px 20px 40px;
+}
+
+/* Remove the big white photo frame */
+.album-gallery {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Make the photo the main focus */
+.album-gallery img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  height: auto;
+  object-fit: contain;
+
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(43, 94, 119, 0.22);
+}
+
+/* Bring navigation closer to photos */
+.album-controls {
+  max-width: 650px;
+  margin: 20px auto 28px;
+  gap: 15px;
+}
+
+/* Softer coastal buttons */
+.album-controls button {
+  background: rgba(255,255,255,0.8);
+  color: #477D94;
+  box-shadow: 0 3px 12px rgba(71,125,148,0.12);
+}
+
+/* Give the story a matching beach feel */
+.album-story {
+  max-width: 750px;
+  margin: 0 auto;
+  background: rgba(255, 250, 237, 0.85);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 8px 25px rgba(71,125,148,0.10);
+}
+
+/* Mobile iPhone adjustments */
+@media (max-width: 600px) {
+  .album-content {
+    padding: 65px 16px 30px;
+  }
+
+  .album-gallery img {
+    max-width: 100%;
+    max-height: 60dvh;
+  }
+
+  .album-controls {
+    margin: 18px auto 24px;
+  }
+}
+
+/* Allow horizontal photo swipes on mobile */
+.album-gallery {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.album-gallery img {
+  -webkit-user-drag: none;
+}
+
+/* =====================================
+   SMOOTH PHOTO SLIDING
+   ===================================== */
+
+.album-gallery {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  border-radius: 16px;
+}
+
+.album-gallery:active {
+  cursor: grabbing;
+}
+
+.album-gallery img {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.album-gallery .sliding-photo {
+  position: absolute;
+  object-fit: contain;
+  max-height: none;
+  margin: 0;
+  border-radius: 16px;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Swipe-enabled photo gallery */
+
+.album-gallery {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.album-gallery:active {
+  cursor: grabbing;
+}
+
+.album-gallery img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
