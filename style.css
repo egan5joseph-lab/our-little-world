@@ -451,3 +451,14 @@ footer {
   -webkit-user-drag: none;
   user-select: none;
 }
+/* Memory album video player */
+
+#album-video {
+    width: 100%;
+    max-width: 900px;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 15px;
+    margin: 0 auto;
+    background: #000;
+}

@@ -81,6 +81,50 @@ I'm so thankful for all these little memories we've made, and I can't wait for a
         "photos/Gainesville/IMG_8210.JPG",
         "photos/Gainesville/IMG_8211.JPG"
     ]
+  },
+{
+    title: "Our First Rap Concert Together 💙",
+    date: "December 5th, 2026",
+    lat: 28.5535,
+    lng: -81.4430,
+
+    story: `I never thought my first rap concert would be an A Boogie concert, but I'm so happy I got to experience it with you. Screaming those songs together and just having fun with you was an amazing experience. I hope this is the first of many rap concerts we get to go to together.
+
+Even driving home at 1 AM with you asleep in the passenger seat is a little memory I'll always remember. There's something about having you next to me, even when you're asleep, that makes me happy.
+
+And just like our favorite A Boogie song, I still think about you. Except I don't need a song to remind me of you because you're already on my mind all the time.
+
+Thank you for another amazing memory. 🩵`,
+
+    photos: [
+        "photos/Orlando/IMG_8579.jpeg",
+        "photos/Orlando/IMG_8578.jpeg",
+        "photos/Orlando/IMG_8580.jpeg",
+        "photos/Orlando/IMG_8582.jpeg",
+        "photos/Orlando/IMG_0566.jpeg",
+        "photos/Orlando/Concert.mp4"
+    ]
+  },
+{
+    title: "Night of Lights 💙",
+    date: "December __, 2026",
+    lat: 29.8947,
+    lng: -81.3145,
+
+    story: `I had an amazing time walking around St. Augustine with you, and I'm so happy we got to go see the lights together. I love how no matter where we go, we always manage to find the best food and have a good time just being around each other.
+
+I've never been a big fan of taking pictures, but with you, I never want to stop. I love having all these pictures of us to look back on. Thank you for another amazing trip, and I can't wait to see where we end up next. 💙`,
+
+    photos: [
+        "photos/St.Augustine/IMG_0613.jpeg",
+        "photos/St.Augustine/IMG_0627.jpeg",
+        "photos/St.Augustine/IMG_8641.jpeg",
+        "photos/St.Augustine/IMG_8693.jpeg",
+        "photos/St.Augustine/IMG_8726.jpeg",
+        "photos/St.Augustine/IMG_8727.jpeg",
+        "photos/St.Augustine/IMG_8735.jpeg",
+        "photos/St.Augustine/IMG_8737.jpeg"
+    ]
 }
 
 ];
@@ -105,9 +149,16 @@ album.innerHTML = `
     <h2 id="album-title"></h2>
     <p id="album-date"></p>
 
-    <div class="album-gallery">
-      <img id="album-photo" alt="Our memory">
-    </div>
+  <div class="album-gallery">
+    <img id="album-photo" alt="Our memory">
+
+    <video id="album-video"
+        controls
+        playsinline
+        preload="metadata"
+        style="display: none;">
+    </video>
+</div>
 
     <div class="album-controls">
       <button id="album-prev" aria-label="Previous photo">❮</button>
@@ -132,20 +183,37 @@ let activePhoto = 0;
 const albumPhoto = document.getElementById("album-photo");
 const albumCounter = document.getElementById("album-counter");
 
+
 function updateAlbumPhoto() {
-  const photos = activeMemory.photos || [];
+    const photos = activeMemory.photos || [];
+    const albumVideo = document.getElementById("album-video");
 
-  if (!photos.length) {
+    // Stop any previously playing video
+    albumVideo.pause();
+    albumVideo.style.display = "none";
     albumPhoto.style.display = "none";
-    albumCounter.textContent = "No photos yet";
-    return;
-  }
 
-  albumPhoto.style.display = "block";
-  albumPhoto.src = photos[activePhoto];
-  albumCounter.textContent =
-    `${activePhoto + 1} / ${photos.length}`;
+    if (!photos.length) {
+        albumCounter.textContent = "No memories yet";
+        return;
+    }
+
+    const currentFile = photos[activePhoto];
+
+    // Check whether the file is a video
+    if (/\.(mp4|mov|webm)$/i.test(currentFile)) {
+        albumVideo.src = currentFile;
+        albumVideo.style.display = "block";
+        albumVideo.load();
+    } else {
+        albumPhoto.src = currentFile;
+        albumPhoto.style.display = "block";
+    }
+
+    albumCounter.textContent =
+        `${activePhoto + 1} / ${photos.length}`;
 }
+
 
 function openAlbum(memory) {
   activeMemory = memory;
@@ -162,6 +230,8 @@ function openAlbum(memory) {
 }
 
 function closeAlbum() {
+  document.getElementById("album-video").pause();
+
   album.classList.remove("open");
   document.body.style.overflow = "";
 }
